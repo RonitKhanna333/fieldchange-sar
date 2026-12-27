@@ -1,5 +1,7 @@
 # Fieldchange
 
+[Open the live Sentinel-1 review demo](https://fieldchange-sar.vercel.app/).
+
 Offline review of possible open-water change between two calibrated radar images. A field analyst can share one self-contained HTML report and open the georeferenced results in QGIS. The report includes an alignment check, the thresholds used and hashes of the inputs.
 
 ## Run the synthetic demo
