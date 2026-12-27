@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect real before and after Sentinel-1 scenes, test alignment, and compare open-water screening against reference labels.">
+<title>Fieldchange · Sentinel-1 flood review</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="cases.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div><strong>Fieldchange</strong><span>Sentinel-1 flood review</span></div><a href="#method">Dataset &amp; method</a></header>
+<main>
+<section class="intro"><h1>Review water change from radar</h1><p>Compare real Sentinel-1 observations over India. Adjust the screening rule, inspect where it disagrees with reference labels, and see how a small image shift changes the result.</p></section>
+<div class="workspace">
+<aside><h2>Analysis settings</h2>
+<label for="scene">Scene</label><select id="scene"></select>
+<label for="mode">Scored water mask</label><select id="mode"><option value="paired">Two-date screening</option><option value="post">Post-event darkness only</option></select>
+<label for="threshold">Dark threshold <output id="threshold-out"></output></label><input type="range" id="threshold" min="-23" max="-8" step=".5" value="-14">
+<label for="change">Minimum darkening <output id="change-out"></output></label><input type="range" id="change" min="0" max="10" step=".5" value="3">
+<label for="minimum">Minimum new patch size <output id="minimum-out"></output></label><input type="range" id="minimum" min="1" max="20" value="2">
+<label for="shift">Simulated horizontal offset <output id="shift-out"></output></label><input type="range" id="shift" min="-6" max="6" value="0">
+<div class="buttons"><button id="stress">Inject 5 px</button><button id="reset">Reset settings</button></div>
+</aside>
+<section class="review" aria-label="Scene review">
+<div class="section-title"><div><h2 id="case-title"></h2><p id="case-meta"></p></div><button id="export">Export review JSON</button></div>
+<p id="warning" role="status" hidden>Simulated misalignment is active. At the image edges, pixels without a matching observation are excluded.</p>
+<div class="maps">
+<figure><canvas id="before" aria-label="Before radar image" role="img"></canvas><figcaption>Before</figcaption></figure>
+<figure><canvas id="after" aria-label="After radar image" role="img"></canvas><figcaption>After</figcaption></figure>
+<figure><canvas id="result" aria-label="Screening overlay" role="img"></canvas><figcaption>Screening overlay</figcaption></figure>
+<figure><canvas id="errors" aria-label="Disagreement with post-event water labels" role="img"></canvas><figcaption>Reference disagreement</figcaption></figure>
+</div>
+<div class="legend" id="legend"></div>
+<dl class="metrics"><div><dt>Precision</dt><dd id="precision"></dd></div><div><dt>Recall</dt><dd id="recall"></dd></div><div><dt>F1 score</dt><dd id="f1"></dd></div><div><dt>Newly dark pixels</dt><dd id="candidates"></dd></div></dl>
+<p class="foot" id="coverage"></p>
+</section>
+</div>
+<section id="method"><h2>Dataset &amp; method</h2>
+<p>These three illustrative tiles come from one event dataset. The browser uses every fourth row and column of 5×5 power-smoothed VV imagery, quantized to 0.25 dB. The stress test shifts the already smoothed post-event raster horizontally in browser pixels. The water scores compare the chosen mask with post-event labels, excluding unlabelled pixels. The reference cannot establish when water appeared. These scenes illustrate different failure modes and are unsuitable for estimating performance on new events.</p>
+<p>Radar-dark land, shadow, vegetation and building geometry can cause errors. Use this tool for review and verify any inferred flooding with additional evidence.</p>
+<p>Imagery and reference labels adapted from Ritu Yadav (2023), <a href="https://doi.org/10.5281/zenodo.7946594">Modified Sen1Floods11 Dataset for Change Detection</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</section>
+</main>
+</body></html>
